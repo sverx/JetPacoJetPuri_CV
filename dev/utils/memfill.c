@@ -5,24 +5,24 @@
 
 #pragma save
 #pragma disable_warning 85
-void memfill (void *ptr, unsigned char value, unsigned int length) {
+void memfill (void *ptr, unsigned char value, unsigned int length) __sdcccall(0) {
 	if (length) {
 		__asm
 			ld  hl, #2
 			add hl, sp
 			ld  e, (hl)
-			inc hl 
+			inc hl
 			ld  d, (hl)    ; DE = *ptr
 			inc hl
 			ld  a, (hl)    ; A  = value
 			inc hl
 			ld  c, (hl)
-			inc hl 
+			inc hl
 			ld  b, (hl)    ; BC = length
-			
-			ld  h, d 
+
+			ld  h, d
 			ld  l, e
-			inc de 
+			inc de
 			ld  (hl), a
 			ldir
 		__endasm;

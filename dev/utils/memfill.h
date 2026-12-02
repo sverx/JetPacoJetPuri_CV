@@ -3,4 +3,4 @@
 
 // memfill.h
 
-void memfill (void *ptr, unsigned char value, unsigned int length);
+void memfill (void *ptr, unsigned char value, unsigned int length) __sdcccall(0);

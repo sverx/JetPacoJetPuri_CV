@@ -2,7 +2,6 @@
 // Copyleft Mojon Twins 2013, 2015, 2017, 2018
 
 // sg1000 defines
-
 #define HW_displayOn 						SG_displayOn
 #define HW_displayOff 						SG_displayOff
 #define HW_setSpriteMode 					SG_setSpriteMode
@@ -23,12 +22,18 @@
 #define HW_setStp 							SG_setStp
 #define HW_waitForVBlank 					SG_waitForVBlank
 #define HW_getKeysStatus  					SG_getKeysStatus
-#define HW_queryPauseRequested 				SG_queryPauseRequested
-#define HW_resetPauseRequest 				SG_resetPauseRequest 
 #define HW_VRAMmemset 						SG_VRAMmemset
 #define HW_copySpritestoSAT 				SG_copySpritestoSAT
 #define HW_VRAMmemcpy128 					SG_VRAMmemcpy128
 #define HW_setUpdateList 					SG_setUpdateList
 #define HW_doUpdateList						SG_doUpdateList
 #define HW_isr 								SG_isr
-#define HW_nmi_isr 							SG_nmi_isr 
+#define HW_nmi_isr 							SG_nmi_isr
+
+// the ColecoVision has no pause button
+//~ #define HW_queryPauseRequested 				SG_queryPauseRequested
+//~ #define HW_resetPauseRequest 				SG_resetPauseRequest
+#define HW_queryPauseRequested() 			false
+#define HW_resetPauseRequest() 				do{}while(0);
+
+#define aPLib_depack_VRAM(d,s)   UNSAFE_SG_decompressAPLIBtoVRAM((s),(d))

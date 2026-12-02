@@ -8,7 +8,7 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
 #endif
 
 void delay (unsigned char frames) {

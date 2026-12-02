@@ -5,7 +5,7 @@
 
 // Platform dependent global configuration
 
-#define TOP_ADJUST 				1		
+#define TOP_ADJUST 				1
 #define SPRITE_ADJUST 			-9
 
 #define MAP_CLEAR_LIST_ADDRESS	0x2c40	// To store map persistence in VRAM.
@@ -14,9 +14,9 @@
 
 // Use SG_addMetaSprite1x1 for 16x16 sprites (faster)
 // Use SG_addMetaSprite otherwise.
-#define PLAYER_METASPRITE_FUNCTION	SG_addMetaSprite1x1
-#define ENEMY_METASPRITE_FUNCTION 	SG_addMetaSprite1x1 
-#define ITEM_METASPRITE_FUNCTION 	SG_addMetaSprite1x1
+#define PLAYER_METASPRITE_FUNCTION	HW_addMetaSprite1x1
+#define ENEMY_METASPRITE_FUNCTION 	HW_addMetaSprite1x1
+#define ITEM_METASPRITE_FUNCTION 	  HW_addMetaSprite1x1
 
 // ============================================================================
 // I. General configuration
@@ -50,7 +50,7 @@
 
 #else
 
-	// If you want multiple levels, please don't touch this much. 
+	// If you want multiple levels, please don't touch this much.
 	// Just comment SCR_END and / or PLAYER_MAX_OBJECTS if N/A.
 	// You should be fiddling with assets/levelset.h
 
@@ -93,7 +93,7 @@
 // ============================================================================
 
 // This section is used to define the game engine behaviour. Many directives are related,
-// and others are mutually exclusive. I think this will be pretty obvious when you look at them. 
+// and others are mutually exclusive. I think this will be pretty obvious when you look at them.
 
 // Right now the shooting engine is only compatible with the side-view engine.
 
@@ -106,9 +106,9 @@
 // Bottom collision. If set, player can bleed a bit into spikes when going down.
 #define PLAYER_SPIKES_BOTTOM_ALLOW		2
 
-// This defines how the player will collide with enemies. 
+// This defines how the player will collide with enemies.
 // Player is always 8 pixels wide and 16 pixel tall PLUS the value of this variable.
-// this offset goes to the head. 
+// this offset goes to the head.
 // So if you define it as -8, the collision box will be 8x8 bottom centerd.
 // And if you define it as 4 the collision box will be 8x20 bottom centered.
 // For 16x24 sprites it's safe to leave it at 0. For 16x16 should be better -2.
@@ -241,7 +241,7 @@
 
 // No!
 
-//#define ENABLE_NO 
+//#define ENABLE_NO
 #define NO_METASPRITE					ssit_06
 #define NO_OFFS_X						0
 #define NO_OFFS_Y						-24
@@ -261,7 +261,7 @@
 //#define TEXT_BOX_WITH_PORTRAITS				// Draw spr_hs [rdd] if != 0 in the text box if defined
 //#define TEXT_BOX_DIALOGUES					// Add code for dialogues
 
-// Timer. 
+// Timer.
 
 //#define ENABLE_TIMER
 #define TIMER_INITIAL					5
@@ -277,7 +277,7 @@
 // ---------------------------
 
 //#define ENEMS_LIFE_GAUGE				2	// Amount of shots/punches/kicks needed to kill enemies.
-//#define NEEDS_LIFE_GAUGE_LOGIC			// This is activated automaticly when needed, but you can 
+//#define NEEDS_LIFE_GAUGE_LOGIC			// This is activated automaticly when needed, but you can
 											// do it yourself if you need it to do customs...
 
 //#define ENEMS_FLICKER						// Ifdef: flicker, if not: explosion
@@ -469,7 +469,7 @@
 // ------------------
 //#define PLAYER_CAN_FIRE 					// If defined, shooting engine is enabled.
 //#define PLAYER_CAN_FIRE_8_WAY				// If defined, use diagonals
-#define PLAYER_BULLET_SPEED 			4	// Pixels/frame. 
+#define PLAYER_BULLET_SPEED 			4	// Pixels/frame.
 #define MAX_BULLETS 					4	// Max number of bullets on screen. Be careful!.
 #define PLAYER_BULLET_Y_OFFSET			6	// vertical offset from the player's top.
 #define PLAYER_BULLET_X_OFFSET			-3	// vertical offset from the player's left/right.
@@ -517,7 +517,7 @@
 // Side view:
 // ----------
 
-// Choose ONE or SEVERAL of those. 
+// Choose ONE or SEVERAL of those.
 // If you choose several, use the vertical_engine_type variable to select
 
 //#define PLAYER_HAS_JUMP				// If defined, player is able to jump.
@@ -554,7 +554,7 @@
 //#define KILLED_X				16		//
 //#define KILLED_Y				2		// Kills counter character coordinates
 
-//#define AMMO_X				12		// 
+//#define AMMO_X				12		//
 //#define AMMO_Y				0		// Ammo counter character coordinates
 
 //#define HS_INV_X				160		//
@@ -586,7 +586,7 @@
 #define PLAYER_VY_JUMP_INITIAL	64
 #define PLAYER_VY_JUMP_INITIAL_TRAMPOLINE 128
 #define PLAYER_VY_JUMP_MAX		192							// Max. velocity when jumping
-#define PLAYER_AY_JUMP 			12							// Jumpin acceleration 
+#define PLAYER_AY_JUMP 			12							// Jumpin acceleration
 
 #define PLAYER_AY_JETPAC		__player_ay_jetpac			// Jetpac increment
 #define PLAYER_VY_JETPAC_MAX	__player_vy_jetpac_max		// Max jetpac vertical speed
@@ -596,7 +596,7 @@
 
 #define PLAYER_VY_LADDERS		96
 
-#define PLAYER_AY_FLOAT			16	
+#define PLAYER_AY_FLOAT			16
 #define PLAYER_VY_FLOAT_MAX		256
 
 #define PLAYER_AY_UNTHRUST 		8 							// Used in the Autojump engine.
@@ -623,7 +623,7 @@
 
 #define PLAYER_V_REBOUND		224
 
-// Animation cells 
+// Animation cells
 
 #ifdef PLAYER_TOP_DOWN
 
@@ -672,7 +672,7 @@
 
 // Music
 
-#ifdef PAL 
+#ifdef PAL
 	#define MUSIC_INGAME1 			m_p_stagea_psg
 	#define MUSIC_INGAME2 			m_p_stageb_psg
 	#define MUSIC_INGAME3 			m_p_stagec_psg

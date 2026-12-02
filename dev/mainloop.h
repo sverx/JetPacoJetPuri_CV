@@ -23,10 +23,10 @@ void game_init (void) {
 	//clean_gauge ();
 
 	hotspots_load ();
-	#ifndef DEACTIVATE_KEYS		
+	#ifndef DEACTIVATE_KEYS
 		// bolts_load
 		memfill (lkact, 1, c_max_bolts);
-	#endif		
+	#endif
 
 	if (!warp_to_level)	{
 		n_pant = SCR_INI;
@@ -35,10 +35,10 @@ void game_init (void) {
 	}
 	player_to_pixels ();
 	player_init ();
-		
+
 	#ifdef PERSISTENT_ENEMIES
 		enems_persistent_load ();
-	#endif		
+	#endif
 
 	#ifdef PERSISTENT_DEATHS
 		enems_persistent_deaths_load ();
@@ -52,7 +52,7 @@ void game_init (void) {
 		pstars = 0;
 	#endif
 
-	#ifndef DEACTIVATE_KEYS	
+	#ifndef DEACTIVATE_KEYS
 		pkeys = 0;
 	#endif
 
@@ -67,7 +67,7 @@ void game_init (void) {
 
 	#ifdef ENABLE_NO
 		no_ct = 0;
-	#endif	
+	#endif
 
 	#ifdef ENABLE_PROPELLERS
 		#ifdef PROPELLERS_ON_BY_DEFAULT
@@ -112,7 +112,7 @@ void game_init (void) {
 
 		// Write MAP_SIZE*24 zeroes
 		for (rds16 = 0; rds16 < MAP_SIZE*24; rds16 ++) VDPDataPort = 0;
-			
+
 		ENABLE_INTERRUPTS;
 	#endif
 
@@ -152,7 +152,7 @@ void prepare_scr (void) {
 			// Write 24 bytes
 			for (gpit = 0; gpit < 24; gpit ++) VDPDataPort = tile_got [gpit];
 
-			ENABLE_INTERRUPTS;		
+			ENABLE_INTERRUPTS;
 		#endif
 	}
 
@@ -173,11 +173,11 @@ void prepare_scr (void) {
 	#endif
 
 	enems_load ();
-	hotspots_create ();	
+	hotspots_create ();
 
 	#ifdef ENABLE_COCOS
 		cocos_init ();
-	#endif	
+	#endif
 
 	#if defined (ACTIVATE_SCRIPTING) && defined (ENABLE_FIRE_ZONE)
 		f_zone_ac = 0;
@@ -229,7 +229,7 @@ void prepare_scr (void) {
 
 	#ifdef PLAYER_CAN_FIRE
 		for (gpit = 0; gpit < MAX_BULLETS; gpit ++) {
-			b_slots [gpit] = gpit; 
+			b_slots [gpit] = gpit;
 			bst [gpit] = 0;
 		}
 		b_slots_i = MAX_BULLETS;
@@ -244,7 +244,7 @@ void prepare_scr (void) {
 
 		interactives_interact_with = 0xff;
 	#endif
-	
+
 	// Reenable sprites and tiles now we are finished.
 	#ifdef CNROM
 		// bankswitch (l_chr_rom_bank [level]);
@@ -272,7 +272,7 @@ void prepare_scr (void) {
 	prx = px >> FIXBITS; pry = py >> FIXBITS;
 	#if defined (PLAYER_PUNCHES) || defined (PLAYER_KICKS)
 		phitteract = 0;
-	#endif	
+	#endif
 
 	player_move ();
 	player_frame_selector ();
@@ -280,8 +280,8 @@ void prepare_scr (void) {
 	enems_move ();
 
 	if (hrt) hotspots_paint ();
-	
-	#ifdef ENABLE_INTERACTIVES	
+
+	#ifdef ENABLE_INTERACTIVES
 		interactives_paint ();
 	#endif
 
@@ -298,7 +298,7 @@ void prepare_scr (void) {
 	HW_copySpritestoSAT ();
 	update_list [update_index] = 0xff;
 	HW_doUpdateList ();
-	clear_update_list ();	
+	clear_update_list ();
 	HW_displayOn ();
 
 	pad0 = 0;
@@ -310,17 +310,17 @@ void game_loop (void) {
 	on_pant = 99; ft = 1; fade_delay = 1;
 
 	// MAIN LOOP
-	
+
 	#ifdef ACTIVATE_SCRIPTING
 		#ifdef CLEAR_FLAGS
 			msc_clear_flags ();
 		#endif
-		
+
 		// Entering game script
 		run_script (2 * MAP_SIZE);
 	#endif
 
-	ntsc_frame = level_reset = warp_to_level = 0; 
+	ntsc_frame = level_reset = warp_to_level = 0;
 	ticker = 50;
 
 	#ifdef MULTI_LEVEL
@@ -336,14 +336,14 @@ void game_loop (void) {
 		// Update hud
 
 		#ifdef ACTIVATE_SCRIPTING
-			if (n_pant != 0xfe && on_pant != 0xfe) 
+			if (n_pant != 0xfe && on_pant != 0xfe)
 		#endif
 			hud_update ();
 
 		// Finish him
 
 		if (pkill) player_kill ();
-		if (game_over || level_reset) break;			
+		if (game_over || level_reset) break;
 
 		// Flick the screen
 
@@ -356,7 +356,7 @@ void game_loop (void) {
 			flickscreen_do_vertical ();
 		}
 #pragma restore
-		
+
 		// Change screen ?
 
 		if (on_pant != n_pant) {
@@ -368,7 +368,7 @@ void game_loop (void) {
 
 		#include "mainloop/relocate_player.h"
 
-		// Shake the screen ? 
+		// Shake the screen ?
 
 		#ifdef ENABLE_SHAKER
 			#include "mainloop/shaker.h"
@@ -398,8 +398,8 @@ void game_loop (void) {
 
 		if (paused == 0 && (ntsc == 0 || ntsc_frame)) {
 			HW_initSprites ();
-			
-			// Count frames		
+
+			// Count frames
 			if (ticker) -- ticker; else ticker = 50;
 			half_life ^= 1;
 			++ frame_counter;
@@ -408,7 +408,7 @@ void game_loop (void) {
 
 			#ifdef ENABLE_INTERACTIVES
 				#include "mainloop/interactives.h"
-			#endif	
+			#endif
 
 			// Update / collide hotspots
 
@@ -419,7 +419,7 @@ void game_loop (void) {
 			#ifdef ACTIVATE_SCRIPTING
 				#include "mainloop/scripting.h"
 			#endif
-			
+
 			// Update player
 
 			if (!warp_to_level) {
@@ -461,11 +461,11 @@ void game_loop (void) {
 
 			// Paint player
 
-			cur_stp = HW_getStp (); 
+			cur_stp = HW_getStp ();
 			if (!warp_to_level)	player_render ();
 
 			// Update enemies
-		
+
 			enems_move ();
 
 			// Warp to level
@@ -523,12 +523,12 @@ void game_loop (void) {
 
 		// Pause
 
-		#include "mainloop/pause.h"
+		//~ #include "mainloop/pause.h"   // no pause button on the ColecoVision
 	}
 
 	PSGStop ();
 	PSGSFXStop ();
 	HW_displayOff ();
 	HW_initSprites ();
-	HW_copySpritestoSAT ();	
+	HW_copySpritestoSAT ();
 }

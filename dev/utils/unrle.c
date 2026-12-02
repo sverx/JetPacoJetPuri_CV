@@ -6,7 +6,8 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
+  #include "../add_functions.h"
 #endif
 #include "../ram/extern_globals.h"
 

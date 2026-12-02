@@ -8,7 +8,7 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"
+	#include "../../../SGlib/SGlib.h"
 #endif
 #include "../definitions.h"
 #include "../config.h"
@@ -32,7 +32,7 @@
 		gpit = prp_idx; while (gpit --) {
 			rda = prp_yx [gpit];
 			gp_addr = PNTADDRESS + (
-				((rda & 0xf) << 1) | 
+				((rda & 0xf) << 1) |
 				((((rda >> 3) & 0xfe) + TOP_ADJUST) << 5)
 			);
 			_n = rdb + PROPELLERS_BASE_PATTERN; ul_putc ();

@@ -14,7 +14,7 @@ signed int add_sign (signed int sign, signed int value);
 	void run_fire_script (void);
 #endif
 
-inline signed int saturate (signed int v, signed int max);
+//~ inline signed int saturate (signed int v, signed int max);
 void pad_read (void);
 
 #if defined (ENABLE_HOMING_FANTY) || defined (ENABLE_COCOS)

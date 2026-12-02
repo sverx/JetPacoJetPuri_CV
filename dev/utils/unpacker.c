@@ -3,17 +3,19 @@
 
 // unpacker.c
 
-#include "../lib/aPLib.h"
+//~ #include "../lib/aPLib.h"
 #ifdef SMS
 	#include "../hw_sms.h"
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
+  #include "../add_functions.h"
 #endif
 
 // Use banks_flag = 7 for all three banks (111).
 void unpack_bg_patterns (const unsigned char *c_pgt, const unsigned char *c_cgt, unsigned int byte_offset, unsigned char banks_flag) {
+  HW_displayOff ();
 	if (banks_flag & 1) {
 		aPLib_depack_VRAM (PGT_BASE + PATTERN_DATA_BANK_A + byte_offset, c_pgt);
 		aPLib_depack_VRAM (CGT_BASE + PATTERN_DATA_BANK_A + byte_offset, c_cgt);
@@ -26,4 +28,5 @@ void unpack_bg_patterns (const unsigned char *c_pgt, const unsigned char *c_cgt,
 		aPLib_depack_VRAM (CGT_BASE + PATTERN_DATA_BANK_C + byte_offset, c_cgt);
 		aPLib_depack_VRAM (PGT_BASE + PATTERN_DATA_BANK_C + byte_offset, c_pgt);
 	}
+  HW_displayOn ();
 }

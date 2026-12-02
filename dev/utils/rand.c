@@ -43,9 +43,9 @@ unsigned char rand8 (void) {
 void srand (void) {
 	__asm
 		ld hl, (_seed1)
-		ld (rnd+1), hl
+		//~ ld (rnd+1), hl
 		ld hl, (_seed2)
-		ld (rnd+4), hl
+		//~ ld (rnd+4), hl
 	__endasm;
 }
 #pragma restore

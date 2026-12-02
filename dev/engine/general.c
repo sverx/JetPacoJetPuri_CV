@@ -9,9 +9,10 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
+  #include "../add_functions.h"
 #endif
-#include "../lib/PSGlib.h"
+#include "../../../PSGlib/PSGlib.h"
 
 #include "../definitions.h"
 #include "../config.h"
@@ -23,7 +24,8 @@
 
 #include "../engine/printer.h"
 
-#include "../murcia.h"
+//~ #include "../murcia.h"
+#include "../assets2banks_ntsc.h"
 
 void cm_two_points (void) {
 	// Calculates at1 & at2 from cx1, cy1 & cx2, cy2
@@ -45,7 +47,7 @@ void cm_three_points (void) {
 #endif
 
 unsigned char collide_in (unsigned char x0, unsigned char y0, unsigned char x1, unsigned char y1) {
-	return (x0 >= x1 && x0 <= x1 + 15 && y0 >= y1 && y0 <= y1 + 15);	
+	return (x0 >= x1 && x0 <= x1 + 15 && y0 >= y1 && y0 <= y1 + 15);
 }
 
 unsigned char collide (void) {
@@ -58,8 +60,8 @@ unsigned char collide (void) {
 	//     _en_y - ENEMS_COLLISION_VSTRETCH_FG to _en_y + 13
 
 	return (
-		prx + 3 >= _en_x && 
-		prx <= _en_x + 11 && 
+		prx + 3 >= _en_x &&
+		prx <= _en_x + 11 &&
 		pry + 13 + ENEMS_COLLISION_VSTRETCH_FG >= _en_y &&
 		pry <= _en_y + 13 + PLAYER_COLLISION_VSTRETCH_FG
 	);
@@ -109,7 +111,7 @@ void pad_read (void) {
 
 #ifndef PLAYER_TOP_DOWN
 	void jump_start (void) {
-		pj = 1; pctj = 0; 
+		pj = 1; pctj = 0;
 		#ifdef ENABLE_TRAMPOLINES
 		if (ptrampoline) {
 			PSGSFXPlay (SFX_TRAMPOLINE, 1);
@@ -143,6 +145,6 @@ void update_cycle (void) {
 
 void do_update_list_and_wait (void) {
 	update_list [update_index] = 0xff;
-	HW_waitForVBlank ();	
+	HW_waitForVBlank ();
 	HW_doUpdateList ();
 }

@@ -9,10 +9,12 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
+  #include "../add_functions.h"
 #endif
-#include "../lib/PSGlib.h"
-#include "../murcia.h"
+#include "../../../PSGlib/PSGlib.h"
+//~ #include "../murcia.h"
+#include "../assets2banks_ntsc.h"
 
 #include "../definitions.h"
 #include "../config.h"
@@ -45,11 +47,11 @@ void player_init (void) {
 
 	if (!warp_to_level) player_stop ();
 
-	#ifdef PLAYER_TOP_DOWN	
+	#ifdef PLAYER_TOP_DOWN
 		pfacing = CELL_FACING_DOWN;
 	#else
 		pfacing = 0;
-	#endif	
+	#endif
 
 	pfr = pctfr = 0;
 	pj = pctj = 0;
@@ -90,7 +92,7 @@ void player_init (void) {
 	#endif
 
 	#ifdef CARRY_ONE_HS_OBJECT
-		pinv = HS_OBJ_EMPTY; 
+		pinv = HS_OBJ_EMPTY;
 	#endif
 
 	// Default engine type
@@ -110,15 +112,15 @@ void player_init (void) {
 		ptrampoline = 0;
 	#endif
 
-	#ifdef PLAYER_SPINS	
+	#ifdef PLAYER_SPINS
 		pspin = 0;
-	#endif	
+	#endif
 }
 
 void player_render (void) {
-	if (0 == pflickering || half_life) 
+	if (0 == pflickering || half_life)
 		PLAYER_METASPRITE_FUNCTION (
-			prx - 4, pry + SPRITE_ADJUST, 
+			prx - 4, pry + SPRITE_ADJUST,
 			spr_player [psprid]
 		);
 }
@@ -135,7 +137,7 @@ void player_kill (void) {
 
 	pkill = phit = 0;
 	PSGSFXPlay (SFX_PHIT, 3);
-	
+
 	if (plife) -- plife; else game_over = 1;
 
 	#ifdef PLAYER_FLICKERS
@@ -153,14 +155,14 @@ void player_kill (void) {
 	#ifdef DIE_AND_RESPAWN
 		music_pause (1);
 		delay (60);
-		
+
 		#ifdef DIE_AND_REINIT
 			level_reset = 1;
 		#else
-			px = px_safe; 
-			py = py_safe; 
+			px = px_safe;
+			py = py_safe;
 			player_to_pixels ();
-			n_pant = n_pant_safe;		
+			n_pant = n_pant_safe;
 			player_stop ();
 			music_pause (0);
 		#endif
@@ -170,7 +172,7 @@ void player_kill (void) {
 		#if defined (ENABLE_BREAKABLE)
 			pmayneedrelocation = 1;
 		#endif
-	#endif	
+	#endif
 
 	#ifdef DIE_AND_REENTER
 		on_pant = 0xff;
@@ -191,7 +193,7 @@ void player_move (void) {
 
 	#if defined (PLAYER_PUNCHES) || defined (PLAYER_KICKS)
 		if (pfrozen) {
-			-- pfrozen; 
+			-- pfrozen;
 			if (pfrozen == 0) {
 			#ifdef PLAYER_PUNCHES
 				ppunching = 0;
@@ -211,8 +213,8 @@ void player_move (void) {
 					use_sub_ct = (use_ct == USE_ANIM_MAX_FRAMES) ? 50 : USE_ANIM_FRAMES_PER_STEP;
 					#ifdef ACTIVATE_SCRIPTING
 						if (
-							use_type == USE_TYPE_SCRIPTING && 
-							fire_script_success == 0 && 
+							use_type == USE_TYPE_SCRIPTING &&
+							fire_script_success == 0 &&
 							use_ct == USE_ANIM_MAX_FRAMES
 						) ++ use_ct;
 					#endif
@@ -254,7 +256,7 @@ void player_move (void) {
 	#ifdef ENABLE_SPRINGS
 		if (springs_on && cy1 < 12) {
 			if (cy1) -- cy1;
-			_t = SPRING_SPIKE_TILE; 
+			_t = SPRING_SPIKE_TILE;
 			#ifdef SPRINGS_NEED_POSSEE
 			if (ppossee)
 			#endif
@@ -272,8 +274,8 @@ void player_move (void) {
 	// Vertical
 	// ********
 
-	#ifdef PLAYER_TOP_DOWN		
-		// Controller 
+	#ifdef PLAYER_TOP_DOWN
+		// Controller
 
 		if (!(pad0 & PAD_UP || pad0 & PAD_DOWN)) {
 			pfacingv = 0xff;
@@ -287,14 +289,14 @@ void player_move (void) {
 					pvy = 0;
 			}
 		}
-		
+
 		if (pad0 & PAD_UP) {
 			pfacingv = CELL_FACING_UP;
 			if (pvy > -PLAYER_VX_MAX) {
 				pvy -= PLAYER_AX;
 			}
 		}
-		
+
 		if (pad0 & PAD_DOWN) {
 			pfacingv = CELL_FACING_DOWN;
 			if (pvy < PLAYER_VX_MAX) {
@@ -331,9 +333,9 @@ void player_move (void) {
 			} else
 		#endif
 
-		#ifdef PLAYER_CAN_FLOAT 
+		#ifdef PLAYER_CAN_FLOAT
 			if (pfloating) {
-				pvy -= PLAYER_AY_FLOAT; 
+				pvy -= PLAYER_AY_FLOAT;
 				if (pvy < -PLAYER_VY_FLOAT_MAX) pvy = -PLAYER_VY_FLOAT_MAX;
 			} else
 		#endif
@@ -346,23 +348,23 @@ void player_move (void) {
 					if (!pj) {
 						pvy += PLAYER_G;
 					} else pvy += PLAYER_G_MK2_JUMPING;
-					if (pvy > PLAYER_VY_FALLING_MAX) pvy = PLAYER_VY_FALLING_MAX; 
+					if (pvy > PLAYER_VY_FALLING_MAX) pvy = PLAYER_VY_FALLING_MAX;
 				}
 			#else
 				if (!pj) {
 					pvy += PLAYER_G;
-					if (pvy > PLAYER_VY_FALLING_MAX) pvy = PLAYER_VY_FALLING_MAX; 
+					if (pvy > PLAYER_VY_FALLING_MAX) pvy = PLAYER_VY_FALLING_MAX;
 				}
 			#endif
 		}
 
 		// Moving platforms invalidate pvy
 
-		if (pgotten) pvy = 0;			
+		if (pgotten) pvy = 0;
 	#endif
 
 	#ifdef PLAYER_HAS_JETPAC
-	    // Controller 
+	    // Controller
 
 		if (vertical_engine_type == ENGINE_TYPE_JET_PAC) {
 			if (pad0 & PAD_A) {
@@ -376,7 +378,7 @@ void player_move (void) {
 	#endif
 
 	#ifdef PLAYER_SWIMS
-		// Controller 
+		// Controller
 
 		if (vertical_engine_type == ENGINE_TYPE_SWIM) {
 			if (!(pad0 & (PAD_DOWN|PAD_A))) {
@@ -385,7 +387,7 @@ void player_move (void) {
 				if (pad0 & (PAD_DOWN|PAD_A)) {
 					pvy += PLAYER_AY_SWIM;
 				}
-		
+
 				// Limit
 				if (pvy > PLAYER_VY_SWIM_MAX) {
 					pvy = PLAYER_VY_SWIM_MAX;
@@ -408,19 +410,19 @@ void player_move (void) {
 	cx1 = prx >> 4;
 	cx2 = (prx + 7) >> 4;
 
-	#ifdef PLAYER_TOP_DOWN		
+	#ifdef PLAYER_TOP_DOWN
 		if (pvy < 0)
 	#else
 		rds16 = pvy + pgtmy;
 		if (rds16 < 0)
-	#endif		
+	#endif
 		{
-			cy1 = cy2 = (pry - PLAYER_COLLISION_VSTRETCH_BG) >> 4;			
+			cy1 = cy2 = (pry - PLAYER_COLLISION_VSTRETCH_BG) >> 4;
 			cm_two_points ();
 			#ifdef PLAYER_TOP_DOWN
-				if ((at1 & 12) || (at2 & 12)) 
+				if ((at1 & 12) || (at2 & 12))
 			#else
-				if ((at1 & 8) || (at2 & 8)) 
+				if ((at1 & 8) || (at2 & 8))
 			#endif
 			{
 				pry = ((cy1 + 1) << 4) + PLAYER_COLLISION_VSTRETCH_BG;
@@ -439,26 +441,26 @@ void player_move (void) {
 			else if ((at1 == 2) || (at2 == 2)) {
 				if (pctj > 2) pj = 0;
 			}
-	#endif		
+	#endif
 
-	#ifdef PLAYER_TOP_DOWN			
+	#ifdef PLAYER_TOP_DOWN
 		} else if (pvy > 0)
 	#else
 		} else if (rds16 > 0)
-	#endif		
+	#endif
 		{
-			cy1 = cy2 = (pry + 16) >> 4; 
-			cm_two_points (); 
+			cy1 = cy2 = (pry + 16) >> 4;
+			cm_two_points ();
 			#ifdef PLAYER_TOP_DOWN
-				if ((at1 & 12) || (at2 & 12)) 
+				if ((at1 & 12) || (at2 & 12))
 			#else
 		 		if (
-					pry < ((cy1 - 1) << 4) + 4 && 
+					pry < ((cy1 - 1) << 4) + 4 &&
 					(
 						(at1 & 12) || (at2 & 12)
 						#ifdef ENABLE_LADDERS
 							|| (!ponladder && ((at1 & 32) && at2 & 32))
-						#endif					
+						#endif
 					)
 				)
 	 		#endif
@@ -470,7 +472,7 @@ void player_move (void) {
 
 				#if defined (PLAYER_TOP_DOWN) && (defined(PLAYER_PUSH_BOXES) || !defined(DEACTIVATE_KEYS))
 					                if (at1 & 2) player_process_tile (at1, cx1, cy1, cx1, cy1 + 1);
-					if (cx1 != cx2) if (at2 & 2) player_process_tile (at2, cx2, cy1, cx2, cy1 + 1);			
+					if (cx1 != cx2) if (at2 & 2) player_process_tile (at2, cx2, cy1, cx2, cy1 + 1);
 				#endif
 
 				#ifdef ENABLE_SLIPPERY
@@ -491,8 +493,8 @@ void player_move (void) {
 
 				#ifdef ENABLE_CONVEYORS
 					cfx = 0;
-					                if ((at1 & 40) == 40) { if (at1 & 1) cfx = pgtmx = PLAYER_VX_CONVEYORS; else cfx = pgtmx = -PLAYER_VX_CONVEYORS; pgotten = 1; } 
-					if (cx1 != cx2) if ((at2 & 40) == 40) { if (at2 & 1) cfx = pgtmx = PLAYER_VX_CONVEYORS; else cfx = pgtmx = -PLAYER_VX_CONVEYORS; pgotten = 1; } 
+					                if ((at1 & 40) == 40) { if (at1 & 1) cfx = pgtmx = PLAYER_VX_CONVEYORS; else cfx = pgtmx = -PLAYER_VX_CONVEYORS; pgotten = 1; }
+					if (cx1 != cx2) if ((at2 & 40) == 40) { if (at2 & 1) cfx = pgtmx = PLAYER_VX_CONVEYORS; else cfx = pgtmx = -PLAYER_VX_CONVEYORS; pgotten = 1; }
 				#endif
 
 				#if defined (ENABLE_BREAKABLE) && defined (BREAKABLE_WALKABLE)
@@ -500,7 +502,7 @@ void player_move (void) {
 					if (cx1 != cx2 && (at2 & 16)) { breakable_break (cx2, cy1 - 1); pnotsafe = 1; }
 				#endif
 
-				if ((at1 & 1) || (at2 & 1)) pnotsafe = 1; 
+				if ((at1 & 1) || (at2 & 1)) pnotsafe = 1;
 			} else {
 				#ifdef PLAYER_SPIKES_BOTTOM_ALLOW
 					cy2 = pry + 15 - PLAYER_SPIKES_BOTTOM_ALLOW;
@@ -510,7 +512,7 @@ void player_move (void) {
 					if ((pry & 15) > 4) hitv = 1;
 				}
 			}
-			#ifdef ENABLE_QUICKSANDS		
+			#ifdef ENABLE_QUICKSANDS
 				else {
 					if ((at1 == 2) || (at2 == 2)) {
 						pvy = PLAYER_VY_SINKING;
@@ -519,7 +521,7 @@ void player_move (void) {
 				}
 			#endif
 		}
-	
+
 	#ifdef PLAYER_HAS_JUMP
 		// *******************************
 		// Jump: PAD_A, change when needed
@@ -536,11 +538,11 @@ void player_move (void) {
 							pgotten || ppossee || hitv
 							#ifdef ENABLE_LADDERS
 								|| ponladder
-							#endif					
+							#endif
 						)
 					) {
 						jump_start ();
-						
+
 						#ifdef DIE_AND_RESPAWN
 							if (!(pgotten || hitv || pnotsafe)) {
 								player_register_safe_spot ();
@@ -563,7 +565,7 @@ void player_move (void) {
 						if (ptrampoline) {
 							++ pctj; if (pctj == PLAYER_VY_MK2_TRAMPOLINE_A_STEPS)
 							{ pj = 0; ptrampoline = 0; }
-						} else 
+						} else
 					#endif
 					if (pad0 & PAD_A) {
 						++ pctj; if (pctj == PLAYER_VY_MK2_JUMP_A_STEPS) pj = 0;
@@ -575,7 +577,7 @@ void player_move (void) {
 			#else
 				if (pad0 & PAD_A) {
 					if (
-						!pjb  
+						!pjb
 						&& !pj
 						&& (
 							pgotten || ppossee || hitv
@@ -585,12 +587,12 @@ void player_move (void) {
 						)
 					) {
 						jump_start ();
-						
+
 						#ifdef DIE_AND_RESPAWN
 							if (!(pgotten || hitv || pnotsafe)) {
 								player_register_safe_spot ();
 							}
-						#endif	
+						#endif
 
 						#ifdef PLAYER_SPINS
 							#ifdef ENABLE_TRAMPOLINES
@@ -599,10 +601,10 @@ void player_move (void) {
 							pspin = 1;
 						#endif
 					}
-				
+
 					pjb = 1;
 				} else pjb = 0;
-				
+
 				#ifdef ENABLE_TRAMPOLINES
 				if (pj && ptrampoline) {
 
@@ -614,10 +616,10 @@ void player_move (void) {
 					if (pj) {
 						if (pctj < PLAYER_AY_JUMP) pvy -= (PLAYER_AY_JUMP - (pctj));
 						if (pvy < -PLAYER_VY_JUMP_MAX) pvy = -PLAYER_VY_JUMP_MAX;
-						++ pctj; if (pctj == 16) pj = 0;	
+						++ pctj; if (pctj == 16) pj = 0;
 					}
 				} else {
-					pj = 0; 
+					pj = 0;
 				}
 			#endif
 		}
@@ -640,15 +642,15 @@ void player_move (void) {
 					if (!(pgotten || hitv || pnotsafe)) {
 						player_register_safe_spot ();
 					}
-				#endif	
+				#endif
 			}
 
 			if (pj) {
 				if (pctj < PLAYER_AY_JUMP) pvy -= (PLAYER_AY_JUMP - (pctj));
 				if (pvy < -PLAYER_VY_JUMP_MAX) pvy = -PLAYER_VY_JUMP_MAX;
-				++ pctj; if (pctj == 16) pj = 0;	
+				++ pctj; if (pctj == 16) pj = 0;
 			}
-			
+
 			if (pad0 & PAD_DOWN) {
 				if (pvy < 0) pvy += PLAYER_AY_UNTHRUST;
 			}
@@ -659,7 +661,7 @@ void player_move (void) {
 		if (pad0 & PAD_DOWN) {
 			if (ppossee && ABS (pvx) > PLAYER_VX_MIN) {
 				if (!pspin) PSGSFXPlay (SFX_DUMMY2, 1);
-				pspin = 1; 
+				pspin = 1;
 			}
 		}
 	#endif
@@ -667,10 +669,10 @@ void player_move (void) {
 	// **********
 	// Horizontal
 	// **********
-	
+
 	// Poll pad
 	if (!(pad0 & PAD_LEFT || pad0 & PAD_RIGHT)) {
-		#ifdef PLAYER_TOP_DOWN		
+		#ifdef PLAYER_TOP_DOWN
 			pfacingh = 0xff;
 		#endif
 		#ifdef PLAYER_SPINS
@@ -681,10 +683,10 @@ void player_move (void) {
 
 				#ifdef ENABLE_SLIPPERY
 					pvx -= pice ? PLAYER_RX_ICE : PLAYER_RX;
-				#else			
+				#else
 					pvx -= PLAYER_RX;
-				#endif			
-				
+				#endif
+
 				if (pvx < 0) pvx = 0;
 			} else if (pvx < 0) {
 
@@ -700,14 +702,14 @@ void player_move (void) {
 	}
 
 	if (pad0 & PAD_LEFT) {
-		#ifdef PLAYER_TOP_DOWN		
+		#ifdef PLAYER_TOP_DOWN
 			pfacingh = CELL_FACING_LEFT;
 		#else
-			pfacing = CELL_FACING_LEFT;		
+			pfacing = CELL_FACING_LEFT;
 		#endif
-		
+
 		if (pvx > -PLAYER_VX_MAX) {
-			
+
 			#ifdef ENABLE_SLIPPERY
 				pvx -= pice ? PLAYER_AX_ICE : PLAYER_AX;
 			#else
@@ -715,16 +717,16 @@ void player_move (void) {
 			#endif
 		}
 	}
-	
+
 	if (pad0 & PAD_RIGHT) {
-		#ifdef PLAYER_TOP_DOWN		
+		#ifdef PLAYER_TOP_DOWN
 			pfacingh = CELL_FACING_RIGHT;
 		#else
 			pfacing = CELL_FACING_RIGHT;
-		#endif		
+		#endif
 
 		if (pvx < PLAYER_VX_MAX) {
-		
+
 			#ifdef ENABLE_SLIPPERY
 				pvx += pice ? PLAYER_AX_ICE : PLAYER_AX;
 			#else
@@ -732,17 +734,17 @@ void player_move (void) {
 			#endif
 		}
 	}
-	
+
 	// Move
 	px += pvx;
-	#ifndef PLAYER_TOP_DOWN	
+	#ifndef PLAYER_TOP_DOWN
 		if (pgotten) px += pgtmx;
 	#endif
-		
+
 	if (px < (4<<FIXBITS)) { px = 4 << FIXBITS; prx = 4;}
 	else if (px > (244<<FIXBITS)) { px = 244 << FIXBITS; prx = 244; }
 	else player_to_pixels ();
-	
+
 	// Collision
 
 	#if PLAYER_COLLISION_VSTRETCH_BG <= 0
@@ -753,7 +755,7 @@ void player_move (void) {
 	rds16 = pvx + pgtmx;
 	if (rds16) 	{
 		if (rds16 < 0) {
-			cx1 = cx2 = prx >> 4; 
+			cx1 = cx2 = prx >> 4;
 			rda = (cx1 + 1) << 4;
 			rdm = cx1 - 1;
 		} else {
@@ -764,9 +766,9 @@ void player_move (void) {
 		#if PLAYER_COLLISION_VSTRETCH_BG > 0
 			cm_three_points ();
 			#ifdef PLAYER_TOP_DOWN
-				if ((at1 & 12) || (at2 & 12) || (at3 & 12)) 
+				if ((at1 & 12) || (at2 & 12) || (at3 & 12))
 			#else
-				if ((at1 & 8) || (at2 & 8) || (at3 & 8)) 
+				if ((at1 & 8) || (at2 & 8) || (at3 & 8))
 			#endif
 			{
 				pvx = 0; prx = rda; px = prx << FIXBITS; pfiring = 1;
@@ -775,16 +777,16 @@ void player_move (void) {
 				#if (defined(PLAYER_PUSH_BOXES) || !defined(DEACTIVATE_KEYS))
 					                if (at2 & 2) player_process_tile (at2, cx1, cy2, rdm, cy2);
 					if (cy2 != cy3) if (at3 & 2) player_process_tile (at3, cx1, cy3, rdm, cy3);
-				#endif				
+				#endif
 			} else {
-				hith = ((at1 & 1) || (at2 & 1) || (at3 & 1));				
+				hith = ((at1 & 1) || (at2 & 1) || (at3 & 1));
 			}
 		#else
 			cm_two_points ();
 			#ifdef PLAYER_TOP_DOWN
-				if ((at1 & 12) || (at2 & 12)) 
+				if ((at1 & 12) || (at2 & 12))
 			#else
-				if ((at1 & 8) || (at2 & 8)) 
+				if ((at1 & 8) || (at2 & 8))
 			#endif
 			{
 				pvx = 0; prx = rda; px = prx << FIXBITS; pfiring = 1;
@@ -793,7 +795,7 @@ void player_move (void) {
 				#if (defined(PLAYER_PUSH_BOXES) || !defined(DEACTIVATE_KEYS))
 					                if (at1 & 2) player_process_tile (at1, cx1, cy1, rdm, cy1);
 					if (cy1 != cy2) if (at2 & 2) player_process_tile (at2, cx1, cy2, rdm, cy2);
-				#endif				
+				#endif
 			} else {
 				#ifdef PLAYER_SPIKES_BOTTOM_ALLOW
 					cy2 = pry + 15 - PLAYER_SPIKES_BOTTOM_ALLOW;
@@ -806,16 +808,16 @@ void player_move (void) {
 	}
 
 	// Facing
-	#ifdef PLAYER_TOP_DOWN	
+	#ifdef PLAYER_TOP_DOWN
 		#ifdef TOP_OVER_SIDE
 			if (pfacingv != 0xff) {
-				pfacing = pfacingv; 
+				pfacing = pfacingv;
 			} else if (pfacingh != 0xff) {
 				pfacing = pfacingh;
 			}
 		#else
 			if (pfacingh != 0xff) {
-				pfacing = pfacingh; 
+				pfacing = pfacingh;
 			} else if (pfacingv != 0xff) {
 				pfacing = pfacingv;
 			}
@@ -831,16 +833,16 @@ void player_move (void) {
 	// *************
 
 	phit = 0;
-	
+
 	if (pgotten == 0) {
 		#ifdef NO_HORIZONTAL_EVIL_TILE
 			if (hitv || hith) {
 				if (hith) { prx = pcx; px = prx << FIXBITS; }
 				if (hitv) { pry = pcy; py = pry << FIXBITS; }
 				if (pvy < 0) pvy = PLAYER_V_REBOUND; else pvy = -PLAYER_V_REBOUND;
-			} 
+			}
 		#else
-			if (hitv) { phit = 1; pvy = ADD_SIGN (-pvy, PLAYER_V_REBOUND); pry = pcy; py = pry << FIXBITS; } 
+			if (hitv) { phit = 1; pvy = ADD_SIGN (-pvy, PLAYER_V_REBOUND); pry = pcy; py = pry << FIXBITS; }
 			#ifndef PLAYER_TOP_DOWN
 			else
 			#endif
@@ -854,17 +856,17 @@ void player_move (void) {
 			if ((at1 & 1) || (at2 & 1)) phit = 1;
 		#endif
 
-		if (!pflickering && !pbouncing) if (phit) { 
+		if (!pflickering && !pbouncing) if (phit) {
 			player_to_pixels ();
 			en_sg_2 = 1;
 
 			#include "../my/on_player_spike.h"
 
 			/*if (en_sg_2)
-				pkill = 1; 
+				pkill = 1;
 				*/
 			pkill = en_sg_2;
-			
+
 			#ifdef PLAYER_SPINS
 				pspin = 0;
 			#endif
@@ -886,10 +888,10 @@ void player_move (void) {
 	#ifdef ENABLE_TILE_GET
 		if (cy1 && at1 == 34) {
 			-- cy1;
-			
+
 			_x = cx1; _y = cy1; _t = 0; map_set ();
 			PSGSFXPlay (SFX_RING, 1);
-			
+
 			#include "../my/on_tile_got.h"
 
 			#ifdef PERSISTENT_TILE_GET
@@ -906,7 +908,7 @@ void player_move (void) {
 
 	#ifdef PLAYER_CHARGE_AND_FIRE
 		#ifdef PLAYER_FIRE_RELOAD
-			if (pfirereload) -- pfirereload; 
+			if (pfirereload) -- pfirereload;
 			else
 		#endif
 		if (!b_button && (pad0 & PAD_B)) {
@@ -932,13 +934,13 @@ void player_move (void) {
 
 			#if defined (PLAYER_CAN_FIRE) && !defined (PLAYER_CHARGE_AND_FIRE)
 				#ifdef PLAYER_FIRE_RELOAD
-					if (pfirereload) -- pfirereload; 
+					if (pfirereload) -- pfirereload;
 					else
 				#endif
-			
+
 				if (b_button) fire_bullet ();
-			#endif		
-			
+			#endif
+
 			#ifdef PLAYER_PUNCHES
 				if (ppossee && ppunching == 0) { ppunching = 16; phitteract = 1; PSGSFXPlay (SFX_HITTER, 3); }
 			#endif
@@ -946,7 +948,7 @@ void player_move (void) {
 			#ifdef PLAYER_KICKS
 				if (!ppossee && pkicking == 0) { pkicking = 16; phitteract = 1; PSGSFXPlay (SFX_HITTER, 3); }
 			#endif
-		} 
+		}
 	#endif
 
 	#ifdef PLAYER_PUNCHES
@@ -954,7 +956,7 @@ void player_move (void) {
 			-- ppunching; if (ppunching < 12) phitteract = 0;
 			phitterx = pfacing ? prx - PLAYER_PUNCH_OFFS_X : prx + PLAYER_PUNCH_OFFS_X;
 			phittery = pry + PLAYER_PUNCH_OFFS_Y;
-		} 
+		}
 	#endif
 
 	#ifdef PLAYER_KICKS
@@ -963,7 +965,7 @@ void player_move (void) {
 			phitterx = pfacing ? prx - PLAYER_KICK_OFFS_X : prx + PLAYER_KICK_OFFS_X;
 			phittery = pry + PLAYER_KICK_OFFS_Y;
 			if (ppossee) pkicking = 0;
-		} 
+		}
 	#endif
 
 	#if defined (ENABLE_BREAKABLE) && (defined (PLAYER_PUNCHES) || defined (PLAYER_KICKS))

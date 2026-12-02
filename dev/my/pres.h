@@ -12,7 +12,7 @@ void bat_out (void) {
 	PSGStop ();
 	HW_displayOff ();
 	HW_initSprites ();
-	HW_copySpritestoSAT ();	
+	HW_copySpritestoSAT ();
 }
 
 void pres (void (*func) (void), unsigned char *music) {
@@ -43,19 +43,19 @@ void snip (void) {
 }
 
 void logo (void) {
-	rda = 5; rdy = 3; 
+	rda = 5; rdy = 3;
 	gp_tmap = game_puri ? title_cutout_puri : title_cutout_paco;
 	snip ();
 }
 
-void title (void) {	
+void title (void) {
 	gp_gen = title_rle; unrle ();
 
 	logo ();
 
 	_x = 5; _y = 23; pr_str ("@ 2018 THE MOJON TWINS");
 
-	for (gpit = 0; gpit < 3; gpit ++) 
+	for (gpit = 0; gpit < 3; gpit ++)
 		if (level_done [gpit]) HW_setTileatXY (21, (gpit << 1) + 15, 10);
 
 	bat_in ();
@@ -81,9 +81,9 @@ void title (void) {
 	}
 
 	if (pad0 & PAD_2) { level = 3; plife = 20; }
-	
+
 	PSGSFXPlay (SFX_START, 1); delay (20);
-	
+
 	bat_out ();
 
 	// Set player values upon choice
@@ -119,7 +119,7 @@ void scr_sclear (void) {
 	_x = 9; _y = 8; pr_str ("CONGRATULATIONS!");
 	_x = 3; _y = 10; pr_str ("ALL CRISTALS ARE RECOVERED");
 	_x = 2; _y = 12; pr_str ("NOW YOU CAN GET BACK TO YOUR");
-	_x = 3; _y = 14; pr_str ("BASE AND HAVE A GOOD REST!");	
+	_x = 3; _y = 14; pr_str ("BASE AND HAVE A GOOD REST!");
 }
 
 void game_ending (void) {
@@ -133,7 +133,7 @@ void game_ending (void) {
 		pad_read ();
 		if (pad_this_frame & (PAD_A|PAD_B|PAD_START)) break;
 	}
-	bat_out ();	
+	bat_out ();
 	unpack_bg_patterns (tsALL_patterns_c, tsALL_colours_c, 64*8, 7);
 }
 
@@ -143,17 +143,17 @@ void credits (void) {
 	_x = 0; _y = 0; if (ntsc) pr_str ("NTSC"); else pr_str ("PAL");
 
 	rds16 = 0; rdy = 240;
-	_x = 0; _y = 18; 
+	_x = 0; _y = 18;
 	pr_str ("       JET PACO & JET PURI%%         ORIGINAL GAME:%     @ 2013 THE MOJON TWINS%       REPROGRAMMED GAME:%     @ 2018 THE MOJON TWINS");
-	
+
 	HW_displayOn ();
-	
+
 	while (!(HW_getKeysStatus () & PAD_START) && rds16 < 300) {
 		/*oam_meta_spr (102, rdy, 0, logo_00);
 		if (rdy > 112) rdy --;*/
 		update_cycle ();
 		rds16 ++;
 	};
-	
+
 	HW_displayOff ();
 }

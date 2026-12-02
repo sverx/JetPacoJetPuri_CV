@@ -8,10 +8,11 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
+  #include "../assets2banks_ntsc.h"
 #endif
-#include "../lib/PSGlib.h"
-#include "../murcia.h"
+#include "../../../PSGlib/PSGlib.h"
+//~ #include "../murcia.h"
 
 #include "../definitions.h"
 #include "../config.h"
@@ -42,7 +43,7 @@
 		chac_chacs_state [max_chac_chacs] = 0;
 		chac_chacs_idlewait [max_chac_chacs] = rdc;
 		chac_chacs_ct [max_chac_chacs] = rdc;
-		
+
 		++ max_chac_chacs;
 	}
 
@@ -51,7 +52,7 @@
 			if (chac_chacs_ct [gpit]) -- chac_chacs_ct [gpit]; else {
 				++ chac_chacs_state [gpit];
 				if (chac_chacs_state [gpit] == CHAC_CHAC_MAX_STATES) chac_chacs_state [gpit] = 0;
-				chac_chacs_ct [gpit] = chac_chacs_state [gpit] ? 
+				chac_chacs_ct [gpit] = chac_chacs_state [gpit] ?
 					(chac_chacs_times [chac_chacs_state [gpit]]) :
 					chac_chacs_idlewait [gpit];
 
@@ -65,9 +66,9 @@
 			gpit = chac_chacs_queue [chac_chacs_queue_read];
 			chac_chacs_queue_read = (chac_chacs_queue_read + 1) & (MAX_CHAC_CHACKS_QUEUED-1);
 			rdm = chac_chacs_state [gpit];
-			if (rdm == CHAC_CHAC_BOUM_STATE) { 
-				shaker_ct = 8; 
-				PSGSFXPlay (SFX_STEPON, 2); 
+			if (rdm == CHAC_CHAC_BOUM_STATE) {
+				shaker_ct = 8;
+				PSGSFXPlay (SFX_STEPON, 2);
 			}
 			rdx = chac_chacs_yx [gpit]; rdy = rdx >> 4; rdx &= 0xf;
 			_x = rdx; _y = rdy    ; _t = chac_chacs_t1 [rdm]; map_set ();

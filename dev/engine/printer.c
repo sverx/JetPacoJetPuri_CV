@@ -9,7 +9,8 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
+  #include "../add_functions.h"
 #endif
 
 #include "../definitions.h"
@@ -68,7 +69,7 @@ void draw_tile (void) {
 	gp_addr = (_y << 5) + _x + PNTADDRESS;
 
 	if (_y == TOP_ADJUST) {
-		gp_tmap += 2;		
+		gp_tmap += 2;
 	} else {
 		VDPControlPort = LO (gp_addr); VDPControlPort = HI (gp_addr) | 0x40;
 		VDPDataPort = *gp_tmap ++;
@@ -88,11 +89,11 @@ void draw_tile (void) {
 void update_list_tile (void) {
 	gp_tmap = c_ts_tmaps + (_t << 2);
 	gp_addr = ((_y << 5) + _x + PNTADDRESS);
-	
+
 	_n = *gp_tmap ++; ul_putc ();
 	_n = *gp_tmap ++; ul_putc ();
 	gp_addr += 30;
-	
+
 	_n = *gp_tmap ++; ul_putc ();
 	_n = *gp_tmap   ; ul_putc ();
 }
@@ -105,7 +106,7 @@ void map_set (void) {
 		map_attr [COORDS (_x, _y)] = c_behs [_t];
 	#endif
 	_x = _x << 1; _y = TOP_ADJUST + (_y << 1);
-	update_list_tile (); 
+	update_list_tile ();
 }
 
 unsigned char get_byte (void) {
@@ -125,7 +126,7 @@ void pr_str (const unsigned char *s) {
 		if (gpit == '%') {
 			++ _y; HW_setNextTileatXY (_x, _y);
 		}
-		else HW_setTile (gpit - 32); 
+		else HW_setTile (gpit - 32);
 	}
 }
 
